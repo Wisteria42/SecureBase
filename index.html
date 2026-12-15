@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecureBrace page d&#39;atterrissage</title>
+<meta name="claude:search" content="Page d'atterrissage d'une startup fictive de surveillance des patients à l'hôpital, réalisée pour un TD de marketing. On y voit une chambre d'hôpital illustrée et animée sous une bulle protectrice, une scène de nuit, une démo interactive du tableau de bord infirmier, les cibles visées, des gages de confiance, le prix et un formulaire de demande de démo. Style médical doux, bleu-vert profond, lumière chaude et corail.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4f55'/%3E%3Cpath d='M13 46A19 19 0 0 1 51 46' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M9 54H55' stroke='%23fff' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='41' r='6.5' fill='%23ff6a4d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : page d'atterrissage B2B santé, calme, précise, rassurante
+   IDEA le moniteur de chevet et la feuille de transmissions d'un service de soins
+   PICTURE le tableau de bord infirmier qui fonctionne : constantes, alerte, rappels
+   COLOUR vert blouse profond #0b4f55, blanc, corail alerte #ff6a4d, vert constant #2fbf8f
+   TYPE Figtree 800 titres + Figtree texte
+   LAYOUT laptop : titre au-dessus, démo pleine largeur dessous ; téléphone : titre, démo, bouton */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1718);--ink:light-dark(#122326,#e7f0f0);--soft:light-dark(#4a5f62,#a9bcbe);--deep:#0b4f55;--deep2:#083c41;--line:light-dark(#d9e4e4,#24383a);--panel:light-dark(#f2f7f7,#132225);--alert:#ff6a4d;--ok:#2fbf8f;--warn:#f2b33d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 12px}
+.lead{font-size:19px;max-width:62ch;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 17px Figtree,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.main{background:var(--alert);color:#fff}
+.btn.main:hover{background:#ef5634}
+.btn.ghost{border-color:currentColor;color:inherit;background:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.top{background:var(--deep);color:#fff;padding:14px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px}
+.top .btn{min-height:42px;font-size:15px}
+.hero{background:var(--deep);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero .lead{color:#cfe5e4}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end;margin-bottom:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.who-chip{display:inline-block;background:#ffffff1f;border-radius:999px;padding:4px 14px;font-size:15px;margin-bottom:16px}
+.demo{background:#fff;color:#122326;border-radius:16px 16px 0 0;box-shadow:0 -1px 0 #ffffff33;overflow:hidden}
+:root[data-theme=dark] .demo{background:#101d20;color:#e7f0f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .demo{background:#101d20;color:#e7f0f0}}
+.demo-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.demo-bar b{font-size:16px}
+.demo-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0}
+.pts{padding:8px 18px 18px}
+.pt{display:grid;grid-template-columns:7.5em repeat(4,minmax(0,1fr)) 5.5em;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pt.head{color:var(--soft);font-size:13px;padding:8px 0}
+.pt .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt .v.bad{color:var(--alert);font-weight:600}
+.score{justify-self:end;border-radius:999px;padding:3px 10px;font-weight:600;font-size:14px;white-space:nowrap}
+.s-ok{background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.s-mid{background:color-mix(in srgb,var(--warn) 25%,transparent)}
+.s-bad{background:var(--alert);color:#fff}
+.alertbox{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--alert) 14%,transparent);border:1px solid var(--alert);font-size:15px;display:none}
+.alertbox.on{display:block}
+.side{border-left:1px solid var(--line);padding:14px 18px 18px;background:var(--panel)}
+.side h3{font-size:16px;margin-bottom:8px}
+.rem{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rem time{font-weight:600;font-variant-numeric:tabular-nums}
+.rem.done span{text-decoration:line-through;color:var(--soft)}
+.rem button{min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:inherit;font:600 14px Figtree,sans-serif;padding:0 12px;cursor:pointer}
+.bedside{margin-top:14px;border-radius:12px;background:var(--deep2);color:#fff;padding:12px 14px;font-size:15px}
+.bedside small{display:block;color:#b9d6d4;font-size:13px}
+.bedside b{font-size:20px}
+.demo-actions{display:flex;flex-wrap:wrap;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}
+.demo-actions button{min-height:44px;border-radius:999px;padding:0 16px;font:600 15px Figtree,sans-serif;cursor:pointer;border:2px solid var(--deep);background:var(--deep);color:#fff}
+.demo-actions button.sec{background:none;color:inherit;border-color:var(--line)}
+.note{font-size:13px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border-radius:16px;padding:24px}
+.card.main{background:var(--deep);color:#fff}
+.card.main .soft{color:#cfe5e4}
+.card ul{margin:10px 0 0;padding-left:20px}
+.card li{margin-bottom:6px}
+.tag{display:inline-block;font-size:14px;font-weight:600;border-radius:999px;padding:3px 12px;margin-bottom:12px;background:color-mix(in srgb,var(--ok) 22%,transparent)}
+.card.main .tag{background:#ffffff26}
+.stat b{display:block;font-size:clamp(40px,5vw,60px);font-weight:800;line-height:1;color:var(--deep);letter-spacing:-.03em}
+:root[data-theme=dark] .stat b{color:#7fd3cc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat b{color:#7fd3cc}}
+.stat p{margin-top:10px}
+.stat a{color:var(--soft);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.step svg{width:100%;height:120px;display:block;margin-bottom:12px}
+.trust{background:var(--panel)}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin:24px 0 36px}
+.badge{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:14px}
+.badge i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.badge b{display:block}
+.badge span{font-size:15px;color:var(--soft)}
+blockquote{margin:0;background:var(--bg);border-radius:16px;padding:22px}
+blockquote p{font-size:18px}
+blockquote footer{font-size:15px;color:var(--soft)}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.big{font-size:clamp(52px,7vw,84px);font-weight:800;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.big small{font-size:20px;font-weight:600;letter-spacing:0}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;min-height:32px}
+details p{margin:10px 0 0;color:var(--soft)}
+.formband{background:var(--deep);color:#fff}
+.formgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px}
+form{background:#fff;color:#122326;border-radius:16px;padding:24px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Figtree,sans-serif;min-height:46px;border:1px solid #b9c9ca;border-radius:10px;padding:10px 12px;background:#fff;color:#122326;width:100%}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.check input{width:22px;min-height:22px;flex:none;margin-top:2px}
+.err{color:#c4361b;font-size:14px;min-height:1em}
+.thanks{display:none;background:#fff;color:#122326;border-radius:16px;padding:28px}
+.thanks.on{display:block}
+.formband ul{padding-left:20px}
+.formband li{margin-bottom:8px}
+
+.hero{position:relative;background:radial-gradient(120% 90% at 75% 70%,#12707a 0%,#0b4f55 55%,#083c41 100%);overflow:hidden}
+.hero .wrap{position:relative}
+.hero-top{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:24px;align-items:end;margin-bottom:-8px}
+.hero-text{padding-bottom:48px}
+.scene{width:100%;aspect-ratio:640/560;max-height:600px;display:block}
+.scene .breath{transform-box:fill-box;transform-origin:50% 100%}
+.scene .ring{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+.scene .breath{animation:breath 4.5s ease-in-out infinite}
+.scene .ecg,.night .ecg{stroke-dasharray:260;animation:ecg 2.6s linear infinite}
+.scene .ring,.night .ring{animation:ring 2.4s ease-out infinite}
+.scene .float{animation:float 5s ease-in-out infinite}
+.night .d2{animation-delay:.8s}.night .d3{animation-delay:1.6s}
+}
+@keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.07)}}
+@keyframes ecg{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+@keyframes ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.night{background:#062a2e;color:#e7f0f0}
+.night-grid{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.night .lead{color:#b9d6d4}
+.night ul{padding-left:20px;color:#cfe5e4}
+.night li{margin-bottom:8px}
+.night svg{width:100%;aspect-ratio:700/360;display:block}
+.av{width:64px;height:64px;flex:none;border-radius:50%;display:block}
+.pers{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.pers .tag{margin:0}
+@media(max-width:900px){.hero-top,.night-grid{grid-template-columns:minmax(0,1fr)}.hero-text{padding-bottom:0}.scene{max-width:560px;margin:0 auto}}
+footer.site{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-body{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}.formgrid,.price{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero-grid{grid-template-columns:minmax(0,1fr)}.grid2,.grid3,.steps,.row2{grid-template-columns:minmax(0,1fr)}.pt{grid-template-columns:5.8em repeat(4,minmax(0,1fr));font-size:14px}.pt .score{grid-column:1/-1;justify-self:start}.pt.head .score{display:none}.top .btn{padding:0 14px}}
+@media(prefers-reduced-motion:no-preference){.pt,.alertbox{transition:background .4s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 46A19 19 0 0 1 51 46" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path d="M9 54H55" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><circle cx="32" cy="41" r="6.5" fill="#ff6a4d"/></svg><span style="font-weight:500">Secure<b style="font-weight:800">Brace</b></span></div>
+  <a class="btn main" href="#demande">Demander une démo</a>
+</header>
+
+<section class="hero band">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="hero-text">
+        <span class="who-chip">Pour les cadres de santé en médecine interne et gériatrie</span>
+        <h1>Connaître l'état de chaque patient, sans courir de chambre en chambre</h1>
+        <p class="lead" style="margin-top:16px">Un bracelet médical mesure les constantes en continu, les envoie au dossier patient et rappelle à votre équipe les soins et les passages à faire. Vos infirmiers gagnent du temps, vos patients gardent leurs visites.</p>
+        <div class="ctas"><a class="btn main" href="#demande">Tester dans mon service</a><a class="btn ghost" href="#essai">Essayer la démo</a></div>
+      </div>
+      <svg class="scene" viewBox="560 0 640 560" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Une infirmière prend la tension d'une patiente alitée, sous une bulle protectrice">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#ffd7a3" stop-opacity=".45"/><stop offset=".55" stop-color="#7fd3cc" stop-opacity=".14"/><stop offset="1" stop-color="#7fd3cc" stop-opacity="0"/></radialGradient>
+          <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity=".02"/></linearGradient>
+        </defs>
+        <ellipse cx="880" cy="500" rx="330" ry="44" fill="#062f33"/>
+        <path d="M625 492C625 230 745 112 885 112C1025 112 1145 230 1145 492Z" fill="url(#glow)"/>
+        <path d="M625 492C625 230 745 112 885 112C1025 112 1145 230 1145 492" fill="url(#dome)" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M680 300C700 210 770 150 850 136" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+        <g class="float"><path d="M1004 176c-8-10-24-2-16 10l16 14 16-14c8-12-8-20-16-10z" fill="#ff6a4d"/></g>
+        <path d="M1078 232h18M1087 223v18" stroke="#7fd3cc" stroke-width="4" stroke-linecap="round"/>
+        <line x1="835" y1="160" x2="835" y2="176" stroke="#b9d6d4" stroke-width="4"/>
+        <rect x="770" y="176" width="132" height="72" rx="10" fill="#062f33" stroke="#7fd3cc" stroke-opacity=".7" stroke-width="2"/>
+        <polyline class="ecg" points="780,210 798,210 806,198 812,226 818,204 824,210 846,210 854,196 860,228 866,204 872,210 894,210" fill="none" stroke="#2fbf8f" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="780" y="240" font-size="12" font-family="Figtree,sans-serif" fill="#cfe5e4">SpO2 97 %  ·  FC 78</text>
+        <rect x="590" y="402" width="62" height="70" rx="8" fill="#d9e9e8"/>
+        <rect x="598" y="364" width="46" height="38" rx="8" fill="#0b4f55" stroke="#e9f4f3" stroke-width="2"/>
+        <text x="621" y="388" text-anchor="middle" font-size="12" font-weight="700" font-family="Figtree,sans-serif" fill="#ffffff">14:30</text>
+        <rect x="748" y="300" width="24" height="142" rx="10" fill="#e9f4f3"/>
+        <rect x="1070" y="344" width="20" height="90" rx="9" fill="#e9f4f3"/>
+        <rect x="770" y="396" width="310" height="22" rx="8" fill="#d9e9e8"/>
+        <rect x="790" y="418" width="10" height="50" fill="#b9d6d4"/><rect x="1050" y="418" width="10" height="50" fill="#b9d6d4"/>
+        <circle cx="795" cy="474" r="7" fill="#04262a"/><circle cx="1055" cy="474" r="7" fill="#04262a"/>
+        <rect x="772" y="370" width="300" height="30" rx="12" fill="#ffffff"/>
+        <ellipse cx="818" cy="364" rx="40" ry="15" fill="#ffffff" stroke="#d9e4e4"/>
+        <circle cx="816" cy="346" r="21" fill="#e0b08f"/>
+        <path d="M796 342c0-16 14-24 28-20c-10 2-18 10-20 22z" fill="#c9c9c9"/>
+        <path d="M812 344q4 3 8 0" fill="none" stroke="#6b4a3a" stroke-width="2" stroke-linecap="round"/>
+        <g class="breath"><path d="M845 372Q850 340 892 338L1040 336Q1070 338 1070 364L1070 386L845 386Z" fill="#7fd3cc"/><path d="M900 340v46M960 338v48M1020 337v49" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/></g>
+        <path d="M838 360Q880 362 912 364" fill="none" stroke="#e0b08f" stroke-width="12" stroke-linecap="round"/>
+        <rect x="846" y="351" width="26" height="18" rx="5" fill="#0b4f55"/>
+        <circle class="ring" cx="898" cy="364" r="9" fill="none" stroke="#ff6a4d" stroke-width="2"/>
+        <rect x="890" y="357" width="16" height="14" rx="4" fill="#ff6a4d"/>
+        <path d="M716 362Q760 430 852 366" fill="none" stroke="#04262a" stroke-width="2.5"/>
+        <rect x="694" y="380" width="15" height="90" rx="6" fill="#0b6b72"/><rect x="713" y="380" width="15" height="90" rx="6" fill="#0b6b72"/>
+        <ellipse cx="700" cy="474" rx="12" ry="6" fill="#ffffff"/><ellipse cx="722" cy="474" rx="12" ry="6" fill="#ffffff"/>
+        <path d="M684 292Q711 280 738 292L744 390L678 390Z" fill="#a8e3dd"/>
+        <rect x="705" y="270" width="12" height="16" fill="#c98b6b"/>
+        <circle cx="711" cy="256" r="22" fill="#c98b6b"/>
+        <path d="M689 258c-2-22 22-32 38-20c-10-2-22 4-26 18z" fill="#2b1d16"/>
+        <circle cx="690" cy="240" r="10" fill="#2b1d16"/>
+        <circle cx="723" cy="254" r="2.5" fill="#2b1d16"/>
+        <rect x="690" y="312" width="16" height="12" rx="3" fill="#ffffff"/>
+        <path d="M738 300L768 334L846 356" fill="none" stroke="#a8e3dd" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="848" cy="356" r="7" fill="#c98b6b"/>
+        <path d="M686 302L680 344L704 358" fill="none" stroke="#a8e3dd" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="708" cy="360" r="7" fill="#c98b6b"/>
+        <ellipse cx="714" cy="364" rx="8" ry="11" fill="#04262a"/>
+      </svg>
+    </div>
+
+    <div class="demo" id="essai" aria-label="Démonstration du tableau de bord">
+      <div class="demo-bar"><b>Médecine interne, aile B · 14:00</b><span>4 patients affichés sur 28 · mise à jour en continu</span></div>
+      <div class="demo-body">
+        <div class="pts">
+          <div class="pt head"><span>Chambre</span><span>Pouls</span><span>SpO2</span><span>Temp.</span><span>Resp.</span><span class="score">NEWS2</span></div>
+          <div id="rows"></div>
+          <div class="alertbox" id="alert" role="status"></div>
+        </div>
+        <aside class="side">
+          <h3>Rappels de l'équipe</h3>
+          <div id="rems"></div>
+          <div class="bedside"><small>Écran de chevet, chambre 15</small>Votre infirmière : Léa<br>Prochain passage : <b id="next">14:30</b></div>
+        </aside>
+      </div>
+      <div class="demo-actions">
+        <button id="sim">Simuler une dégradation en chambre 14</button>
+        <button class="sec" id="reset">Réinitialiser</button>
+        <span class="note" style="align-self:center">Démo avec des patients fictifs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Pensé pour ceux qui portent le service</h2>
+    <p class="lead">Nous visons d'abord les services de médecine interne et de gériatrie des centres hospitaliers et cliniques de 200 à 600 lits.</p>
+    <div class="grid2" style="margin-top:24px">
+      <div class="card main">
+        <div class="pers"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#e9f4f3"/><path d="M10 64q22-24 44 0z" fill="#a8e3dd"/><rect x="27" y="36" width="10" height="8" fill="#c98b6b"/><circle cx="32" cy="28" r="12" fill="#c98b6b"/><path d="M19 32c-2-16 12-22 22-16c6 4 6 12 4 18c-2-8-6-12-14-12c-6 0-10 4-12 10z" fill="#2b1d16"/><rect x="38" y="50" width="8" height="6" rx="1" fill="#fff"/></svg><span class="tag">Cadre de santé</span></div>
+        <h3>« Je veux être sûre qu'aucun patient ne se dégrade entre deux tours. »</h3>
+        <ul class="soft">
+          <li>Alertes classées par gravité (score NEWS2), seuils réglés pour votre service</li>
+          <li>Fin de la recopie des constantes : tout part dans le dossier patient</li>
+          <li>Synthèse de garde prête pour la relève</li>
+          <li>Rappels des soins et des passages : aucun patient oublié</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="pers"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#d9e9e8"/><path d="M8 64q24-26 48 0z" fill="#2c3e44"/><path d="M26 44l6 10l6-10z" fill="#fff"/><path d="M31 46h2l1 10h-4z" fill="#ff6a4d"/><rect x="27" y="36" width="10" height="8" fill="#e0b08f"/><circle cx="32" cy="27" r="12" fill="#e0b08f"/><path d="M20 26c0-10 8-14 14-13c6 1 10 5 10 12c-4-4-8-6-12-6c-6 0-10 3-12 7z" fill="#8a8a8a"/></svg><span class="tag">Direction des achats et des soins</span></div>
+        <h3>« Je dois prouver que chaque euro dépensé rapporte à l'hôpital. »</h3>
+        <ul>
+          <li>Un prix par lit et par mois, sans achat de matériel</li>
+          <li>Pilote dans un service avant tout engagement large</li>
+          <li>Hébergement certifié HDS, connexion HL7 FHIR au dossier patient</li>
+          <li>Étude de coût personnalisée pour votre établissement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap grid3">
+    <div class="stat"><b>~80 000</b><p>infirmiers manqueraient en 2050 pour couvrir les besoins en soins.</p><a href="https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/241203_ER_Nombre-infirmieres">DREES, 2024</a></div>
+    <div class="stat"><b>65 %</b><p>des erreurs médicamenteuses graves surviennent au moment de l'administration.</p><a href="https://www.has-sante.fr/upload/docs/application/pdf/2021-01/rapport_eigs_medicament.pdf">HAS, 2020</a></div>
+    <div class="stat"><b>8,6 M</b><p>de personnes de 75 ans ou plus en France en 2030, contre 6,4 M en 2021.</p><a href="https://www.insee.fr/fr/statistiques/5893969">INSEE</a></div>
+  </div>
+</section>
+
+<section class="band night">
+  <div class="wrap night-grid">
+    <div>
+      <h2>La nuit, SecureBrace veille pendant que vos patients dorment</h2>
+      <p class="lead">Plus besoin de réveiller un patient à 3 h du matin pour prendre ses constantes. Le bracelet mesure en silence, et l'équipe n'est appelée que si quelque chose change.</p>
+      <ul><li>Des relevés réguliers sans réveiller le patient</li><li>Une seule alerte, envoyée au bon soignant</li><li>Les passages prévus restent rappelés à l'équipe</li></ul>
+    </div>
+    <svg viewBox="500 0 700 360" role="img" aria-label="Trois chambres de nuit, chaque patient dort avec un bracelet qui veille">
+      <defs><radialGradient id="lamp" cx="50%" cy="70%" r="70%"><stop offset="0" stop-color="#ffd7a3" stop-opacity=".35"/><stop offset="1" stop-color="#ffd7a3" stop-opacity="0"/></radialGradient></defs>
+      <path d="M560 44a26 26 0 1 0 30 34a20 20 0 1 1 -30 -34z" fill="#fff4d6"/>
+      <g fill="#ffffff" opacity=".7"><circle cx="640" cy="40" r="1.6"/><circle cx="700" cy="70" r="1.2"/><circle cx="780" cy="30" r="1.8"/><circle cx="860" cy="58" r="1.2"/><circle cx="950" cy="26" r="1.6"/><circle cx="1030" cy="62" r="1.2"/><circle cx="1110" cy="36" r="1.8"/><circle cx="1170" cy="80" r="1.2"/><circle cx="610" cy="96" r="1.2"/></g>
+      <line x1="510" y1="318" x2="1190" y2="318" stroke="#7fd3cc" stroke-opacity=".3" stroke-width="2"/>
+      <g id="room"><rect x="0" y="0" width="190" height="200" rx="22" fill="#0b4f55" stroke="#7fd3cc" stroke-opacity=".35" stroke-width="2"/><rect x="0" y="0" width="190" height="200" rx="22" fill="url(#lamp)"/><rect x="22" y="138" width="146" height="14" rx="6" fill="#d9e9e8"/><rect x="26" y="152" width="8" height="34" fill="#b9d6d4"/><rect x="156" y="152" width="8" height="34" fill="#b9d6d4"/><rect x="20" y="104" width="12" height="50" rx="5" fill="#e9f4f3"/><ellipse cx="52" cy="128" rx="20" ry="8" fill="#ffffff"/><circle cx="52" cy="118" r="12" fill="#e0b08f"/><path d="M62 134Q66 112 92 112L150 112Q166 114 166 132L166 140L62 140Z" fill="#7fd3cc"/><path d="M70 116h16M76 104h12M82 92h8" stroke="#cfe5e4" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+      <use href="#room" x="530" y="110"/><use href="#room" x="760" y="110"/><use href="#room" x="990" y="110"/>
+      <circle class="ring" cx="640" cy="242" r="8" fill="none" stroke="#ff6a4d" stroke-width="2"/><circle cx="640" cy="242" r="5" fill="#ff6a4d"/>
+      <circle class="ring d2" cx="870" cy="242" r="8" fill="none" stroke="#ff6a4d" stroke-width="2"/><circle cx="870" cy="242" r="5" fill="#ff6a4d"/>
+      <circle class="ring d3" cx="1100" cy="242" r="8" fill="none" stroke="#ff6a4d" stroke-width="2"/><circle cx="1100" cy="242" r="5" fill="#ff6a4d"/>
+      <g font-family="Figtree,sans-serif" font-size="13" font-weight="600"><rect x="560" y="126" width="130" height="26" rx="13" fill="#2fbf8f"/><text x="625" y="144" text-anchor="middle" fill="#04262a">Constantes OK</text><rect x="790" y="126" width="130" height="26" rx="13" fill="#f2b33d"/><text x="855" y="144" text-anchor="middle" fill="#04262a">Rappel à 2 h 00</text><rect x="1020" y="126" width="130" height="26" rx="13" fill="#2fbf8f"/><text x="1085" y="144" text-anchor="middle" fill="#04262a">Constantes OK</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Comment ça marche</h2>
+    <div class="steps" style="margin-top:24px">
+      <div class="step"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="40" y="45" width="120" height="34" rx="17" fill="#0b4f55"/><rect x="78" y="36" width="44" height="52" rx="12" fill="#e9f4f3" stroke="#0b4f55" stroke-width="3"/><path d="M86 63h8l4-9 6 17 4-8h6" fill="none" stroke="#ff6a4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Le bracelet mesure</h3><p>Pouls, SpO2, température, respiration et activité, en continu. Brassard de tension en option.</p></div>
+      <div class="step"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="55" y="30" width="90" height="62" rx="10" fill="#0b4f55"/><rect x="65" y="40" width="70" height="34" rx="5" fill="#e9f4f3"/><text x="100" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#0b4f55">14:30</text><rect x="80" y="92" width="40" height="8" rx="3" fill="#0b4f55"/><path d="M150 40q12 -12 24 0M156 46q6 -6 12 0" fill="none" stroke="#2fbf8f" stroke-width="3" stroke-linecap="round"/></svg><h3>Le boîtier transmet</h3><p>Au chevet, il envoie les mesures au réseau de l'hôpital et montre au patient l'heure du prochain passage.</p></div>
+      <div class="step"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="62" y="14" width="76" height="96" rx="12" fill="#0b4f55"/><rect x="70" y="26" width="60" height="16" rx="4" fill="#ff6a4d"/><rect x="70" y="48" width="60" height="12" rx="4" fill="#e9f4f3"/><rect x="70" y="66" width="60" height="12" rx="4" fill="#e9f4f3"/><rect x="70" y="84" width="40" height="12" rx="4" fill="#2fbf8f"/></svg><h3>L'équipe est prévenue</h3><p>Alertes et rappels sur le poste de soins et le smartphone. Les constantes arrivent seules dans le dossier patient.</p></div>
+      <div class="step"><svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="48" r="24" fill="#e9f4f3" stroke="#0b4f55" stroke-width="3"/><path d="M76 104q24 -34 48 0" fill="#0b4f55"/><path d="M92 46h16M100 38v16" stroke="#ff6a4d" stroke-width="4" stroke-linecap="round"/></svg><h3>Un soignant paramètre</h3><p>Notre référent médical règle les seuils avec vous, forme l'équipe et reste votre interlocuteur.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band trust">
+  <div class="wrap">
+    <h2>Une startup, mais pas d'improvisation</h2>
+    <p class="lead">Ce qui doit vous rassurer avant de nous confier vos patients.</p>
+    <div class="badges">
+      <div class="badge"><i>CE</i><div><b>Dispositif médical</b><span>Marquage CE en cours selon le règlement européen 2017/745</span></div></div>
+      <div class="badge"><i>H</i><div><b>Hébergement HDS</b><span>Données de santé chez un hébergeur certifié, en France</span></div></div>
+      <div class="badge"><i>R</i><div><b>RGPD</b><span>Données chiffrées, accès réservé à l'équipe soignante</span></div></div>
+      <div class="badge"><i>F</i><div><b>HL7 FHIR</b><span>Connexion standard à votre dossier patient informatisé</span></div></div>
+      <div class="badge"><i>+</i><div><b>Référent médical</b><span>Un soignant dans l'équipe, pour paramétrer et former</span></div></div>
+      <div class="badge"><i>Q</i><div><b>Qualité ISO 13485</b><span>Fabrication confiée à un sous-traitant certifié</span></div></div>
+    </div>
+    <h3 style="margin-bottom:14px">Ce que nous voulons entendre de nos premiers services pilotes</h3>
+    <div class="grid3">
+      <blockquote><p>« La nuit, je ne réveille plus les patients pour prendre leur tension. Et je vois tout de suite qui va mal. »</p><footer>Infirmière de nuit, médecine interne</footer></blockquote>
+      <blockquote><p>« La relève dure moins longtemps : la synthèse de garde est prête, rien n'est oublié. »</p><footer>Cadre de santé, gériatrie</footer></blockquote>
+      <blockquote><p>« Pas d'investissement, un prix par lit, un pilote avant de décider : c'était simple à défendre. »</p><footer>Directeur des achats, GHT</footer></blockquote>
+    </div>
+    <p class="note" style="margin-top:12px">Témoignages illustratifs, écrits pour ce projet étudiant. Les vrais retours viendront du premier service pilote.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap price">
+    <div>
+      <h2>Un abonnement, pas un investissement</h2>
+      <p class="lead">Le matériel reste à nous. Vous payez chaque mois pour les lits équipés, et tout est compris.</p>
+      <ul>
+        <li>Bracelets, boîtiers de chevet et tableau de bord</li>
+        <li>Maintenance, remplacement du matériel et mises à jour</li>
+        <li>Hébergement HDS et connexion au dossier patient</li>
+        <li>Paramétrage par notre référent médical et formation</li>
+      </ul>
+    </div>
+    <div class="card" style="text-align:left">
+      <span class="tag">Offre hôpital</span>
+      <div class="big">100 € <small>par lit et par mois</small></div>
+      <p style="margin-top:14px">Plus un forfait de déploiement par service. Commencez par un projet pilote dans un seul service, avec un bilan chiffré du temps gagné.</p>
+      <a class="btn main" href="#demande" style="margin-top:8px">Proposer mon service comme pilote</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Vos questions</h2>
+    <details><summary>Allons-nous crouler sous les fausses alarmes ?</summary><p>Non. Les seuils sont réglés service par service avec notre référent médical, et les alertes sont classées par gravité avec le score NEWS2. Seules les situations qui demandent d'agir remontent en priorité.</p></details>
+    <details><summary>Est-ce un outil de plus à apprendre pour l'équipe ?</summary><p>La formation est incluse et dure une demi-journée par équipe. L'écran reprend ce que les infirmiers connaissent déjà : constantes, transmissions et planning de soins.</p></details>
+    <details><summary>SecureBrace remplace-t-il les passages en chambre ?</summary><p>Non, au contraire. Les rappels aident l'équipe à ne manquer aucun soin ni aucune visite, et l'écran de chevet indique au patient quand son soignant repasse. La décision reste toujours au soignant.</p></details>
+    <details><summary>Que se passe-t-il si votre startup disparaît ?</summary><p>Le matériel est loué : vous n'avez pas d'investissement à perdre. Les données restent les vôtres, dans votre dossier patient, et sont restituées en fin de contrat.</p></details>
+    <details><summary>Faut-il un appel d'offres ?</summary><p>Pas pour un pilote dans un service : son montant reste sous les seuils de mise en concurrence. Pour un déploiement plus large, nous répondons aux appels d'offres et visons le référencement en centrale d'achat.</p></details>
+  </div>
+</section>
+
+<section class="band formband" id="demande">
+  <div class="wrap formgrid">
+    <div>
+      <h2>Voyez SecureBrace dans votre service</h2>
+      <p class="lead" style="color:#cfe5e4">Une démo de 30 minutes, en visio ou sur place avec notre référent médical.</p>
+      <ul>
+        <li>Démonstration sur vos propres cas de patients</li>
+        <li>Estimation du temps infirmier gagné dans votre service</li>
+        <li>Proposition de projet pilote, sans engagement</li>
+      </ul>
+    </div>
+    <div>
+      <form id="f" novalidate>
+        <div class="row2">
+          <label for="nom">Nom et prénom<input id="nom" name="nom" autocomplete="name" required></label>
+          <label for="mail">E-mail professionnel<input id="mail" name="mail" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="row2">
+          <label for="fonction">Fonction<select id="fonction" name="fonction" required><option value="">Choisir</option><option>Cadre de santé</option><option>Directeur ou directrice des soins</option><option>Achats</option><option>DSI ou biomédical</option><option>Médecin</option><option>Autre</option></select></label>
+          <label for="lits">Taille de l'établissement<select id="lits" name="lits"><option>Moins de 200 lits</option><option selected>200 à 600 lits</option><option>Plus de 600 lits</option><option>Soins à domicile</option></select></label>
+        </div>
+        <label for="etab">Établissement et service<input id="etab" name="etab" required placeholder="Ex. : CH de Vannes, gériatrie"></label>
+        <label for="msg">Votre besoin (facultatif)<textarea id="msg" name="msg" rows="3"></textarea></label>
+        <label class="check" for="rgpd"><input type="checkbox" id="rgpd" required>J'accepte que SecureBrace utilise ces informations pour me recontacter au sujet de ma demande.</label>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn main" type="submit">Demander ma démo</button>
+      </form>
+      <div class="thanks" id="thanks" role="status">
+        <h3>Merci, votre demande est notée.</h3>
+        <p style="margin-top:10px">Notre référent médical vous recontacte sous 48 heures ouvrées pour fixer la démo. En attendant, vous pouvez rejouer la démonstration en haut de page.</p>
+        <p class="note">Page de démonstration : aucune donnée n'est réellement envoyée.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site"><div class="wrap">SecureBrace est une startup fictive, imaginée pour le TD de marketing d'affaires de l'ENSIBS (génie industriel, S7), décembre 2026. Contact du projet : contact@securebrace.example</div></footer>
+
+<script>
+{
+const base=[
+ {ch:'12',p:'Mme L., 84 ans',hr:78,sp:96,t:37.1,rr:16,n:1},
+ {ch:'14',p:'M. D., 79 ans',hr:92,sp:94,t:37.8,rr:19,n:3},
+ {ch:'15',p:'Mme R., 88 ans',hr:70,sp:97,t:36.8,rr:15,n:0},
+ {ch:'17',p:'M. B., 76 ans',hr:84,sp:95,t:37.3,rr:17,n:2}];
+const remBase=[
+ {t:'14:00',x:'Ch. 12 : antibiotique prescrit à 14 h',d:false},
+ {t:'14:30',x:'Ch. 15 : passage prévu, patiente anxieuse',d:false},
+ {t:'15:00',x:'Ch. 17 : contrôle de la tension',d:false}];
+let pts,rems;
+const rowsEl=document.getElementById('rows'),remEl=document.getElementById('rems'),alertEl=document.getElementById('alert'),nextEl=document.getElementById('next');
+const cls=n=>n>=5?'s-bad':n>=3?'s-mid':'s-ok';
+const fmt=v=>String(v).replace('.',',');
+function draw(){
+ rowsEl.innerHTML=pts.map(p=>`<div class="pt"><span><b>Ch. ${p.ch}</b><br><span class="note">${p.p}</span></span><span class="v ${p.hr>110?'bad':''}">${p.hr} bpm</span><span class="v ${p.sp<92?'bad':''}">${p.sp} %</span><span class="v ${p.t>=38.5?'bad':''}">${fmt(p.t)} °C</span><span class="v ${p.rr>=22?'bad':''}">${p.rr} /min</span><span class="score ${cls(p.n)}">${p.n}</span></div>`).join('');
+ remEl.innerHTML=rems.map((r,i)=>`<div class="rem ${r.d?'done':''}"><time>${r.t}</time><span>${r.x}${r.d?'<br><small class="note">Fait, tracé à '+r.d+'</small>':''}</span>${r.d?'':`<button data-i="${i}">Fait</button>`}</div>`).join('');
+ const nx=rems.find(r=>!r.d&&r.x.startsWith('Ch. 15'));nextEl.textContent=nx?nx.t:'15:30';
+}
+function reset(){pts=base.map(p=>({...p}));rems=remBase.map(r=>({...r}));alertEl.className='alertbox';alertEl.textContent='';draw()}
+document.getElementById('sim').addEventListener('click',()=>{
+ const p=pts.find(x=>x.ch==='14');Object.assign(p,{hr:118,sp:89,t:38.7,rr:25,n:8});
+ alertEl.className='alertbox on';alertEl.textContent='Alerte chambre 14 : score NEWS2 à 8, SpO2 à 89 %. Prévenir le médecin et passer en chambre maintenant.';
+ if(!rems.some(r=>r.x.startsWith('Ch. 14')))rems.unshift({t:'14:02',x:'Ch. 14 : passage urgent, réévaluer le patient',d:false});
+ draw();
+});
+remEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=rems[+b.dataset.i];r.d='14:05';draw()});
+document.getElementById('reset').addEventListener('click',reset);
+reset();
+const f=document.getElementById('f'),err=document.getElementById('err');
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ const need=['nom','mail','fonction','etab'].filter(id=>!document.getElementById(id).value.trim());
+ const mail=document.getElementById('mail').value.trim();
+ if(need.length){err.textContent='Merci de remplir tous les champs obligatoires.';document.getElementById(need[0]).focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent='Cette adresse e-mail ne semble pas valide.';document.getElementById('mail').focus();return}
+ if(!document.getElementById('rgpd').checked){err.textContent='Merci d\'accepter d\'être recontacté.';document.getElementById('rgpd').focus();return}
+ err.textContent='';f.style.display='none';const t=document.getElementById('thanks');t.classList.add('on');t.setAttribute('tabindex','-1');t.focus();
+});
+}
+</script>
+</body>
+</html>
